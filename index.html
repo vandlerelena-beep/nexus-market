@@ -875,6 +875,13 @@ function drawTradeChart(){
 
     const width = chart.clientWidth;
     const height = chart.clientHeight;
+  
+  console.log('NEXUS CHART:', width, height, tradeCandles.length);
+
+  document.getElementById('tradeDirection').textContent =
+    'Диагностика: ширина ' + width +
+    ', высота ' + height +
+    ', свечей ' + tradeCandles.length;
 
     const canvas = document.createElement('canvas');
     canvas.width = width;

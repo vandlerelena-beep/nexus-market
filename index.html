@@ -875,6 +875,9 @@ function drawTradeChart(){
   alert('ФУНКЦИЯ ГРАФИКА ЗАПУСТИЛАСЬ');
 
     const chart = document.getElementById('candleChart');
+
+alert('Элемент графика найден: ' + Boolean(chart));
+  
     if(!chart) return;
 
     chart.innerHTML = '';

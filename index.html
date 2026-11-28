@@ -852,7 +852,7 @@ strategy: 'strategyMessage'
 };
 
 for(let task in tasks){
-if(completedTasks[task]){
+if(completedDailyTasks[task]){
 let msg = document.getElementById(tasks[task]);
 if(msg){
 msg.closest('.card').remove();

@@ -873,27 +873,13 @@ let tradeChartTimer = null;
 
 function drawTradeChart(){
 
-  alert('ФУНКЦИЯ ГРАФИКА ЗАПУСТИЛАСЬ');
-
     const chart = document.getElementById('candleChart');
-
-alert('Элемент графика найден: ' + Boolean(chart));
-  
     if(!chart) return;
 
     chart.innerHTML = '';
 
     const width = chart.clientWidth;
     const height = chart.clientHeight;
-
-  alert('Ширина: ' + width + ' | Высота: ' + height);
-  
-  console.log('NEXUS CHART:', width, height, tradeCandles.length);
-
-  document.getElementById('tradeDirection').textContent =
-    'Диагностика: ширина ' + width +
-    ', высота ' + height +
-    ', свечей ' + tradeCandles.length;
 
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -904,6 +890,8 @@ alert('Элемент графика найден: ' + Boolean(chart));
     chart.appendChild(canvas);
 
     const ctx = canvas.getContext('2d');
+
+    if(tradeCandles.length === 0) return;
 
     const min = Math.min(...tradeCandles.map(c => c.low));
     const max = Math.max(...tradeCandles.map(c => c.high));
@@ -939,7 +927,7 @@ alert('Элемент графика найден: ' + Boolean(chart));
         );
     });
 }
-
+  
 function updateTradeChart(){
 
     const change = (Math.random() - 0.48) * 0.35;
@@ -971,8 +959,6 @@ function updateTradeChart(){
 }
 
 tradeChartTimer = setInterval(updateTradeChart, 1000);
-
-  alert('ТАЙМЕР NEXUS ЗАПУЩЕН');
 
 for(let i = 0; i < 30; i++){
     updateTradeChart();

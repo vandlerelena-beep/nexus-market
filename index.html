@@ -822,16 +822,23 @@ if(leveledUp){
 showToast('Компания успешно улучшена! +50 XP', 'success');
 }
 
+
 function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+    btn.classList.add('active');
+
+    if(id === 'trade'){
+        setTimeout(function(){
+            drawTradeChart();
+        }, 100);
+    }
 }
 
-if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user){
-document.getElementById('player').textContent=tg.initDataUnsafe.user.first_name||'Игрок NEXUS';
-}
 update();
   function hideCompletedTasks(){
 let tasks = {
